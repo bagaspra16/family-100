@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De' Camaraderie - Family 100</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'game': ['Arial Black', 'Arial', 'sans-serif'],
+                    },
+                    animation: {
+                        'title-glow': 'titleGlow 3s ease-in-out infinite alternate',
+                        'spotlight': 'spotlight 5s ease-in-out infinite alternate',
+                        'wrong-pulse': 'wrongPulse 0.6s ease',
+                        'logo-float': 'logoFloat 3s ease-in-out infinite alternate',
+                        'score-glow': 'scoreGlow 2.5s ease-in-out infinite alternate',
+                        'marquee-rotate': 'marqueeRotate 4s linear infinite',
+                        'marquee-rotate-reverse': 'marqueeRotate 6s linear infinite reverse',
+                        'icon-glow': 'iconGlow 2s ease-in-out infinite alternate',
+                        'particle-float': 'particleFloat 3s ease-in-out infinite',
+                        'button-shine': 'buttonShine 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        titleGlow: {
+                            '0%': {
+                                textShadow: '4px 4px 8px rgba(0,0,0,0.8), 0 0 20px rgba(255,215,0,0.6)',
+                                transform: 'scale(1)'
+                            },
+                            '100%': {
+                                textShadow: '4px 4px 8px rgba(0,0,0,0.8), 0 0 40px rgba(255,215,0,0.9), 0 0 60px rgba(255,215,0,0.5)',
+                                transform: 'scale(1.05)'
+                            }
+                        },
+                        spotlight: {
+                            '0%': { opacity: '0.4', transform: 'scale(1) rotate(0deg)' },
+                            '100%': { opacity: '0.7', transform: 'scale(1.3) rotate(10deg)' }
+                        },
+                        wrongPulse: {
+                            '0%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.4)' },
+                            '100%': { transform: 'scale(1)' }
+                        },
+                        logoFloat: {
+                            '0%': { 
+                                transform: 'perspective(1000px) rotateX(15deg) translateY(0px) scale(1)',
+                                filter: 'drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.4))'
+                            },
+                            '50%': { 
+                                transform: 'perspective(1000px) rotateX(15deg) translateY(-15px) scale(1.05)',
+                                filter: 'drop-shadow(0 0 40px rgba(255, 215, 0, 1)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.6))'
+                            },
+                            '100%': { 
+                                transform: 'perspective(1000px) rotateX(15deg) translateY(-10px) scale(1)',
+                                filter: 'drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.4))'
+                            }
+                        },
+                        scoreGlow: {
+                            '0%': {
+                                textShadow: '4px 4px 8px rgba(0,0,0,0.3)',
+                                transform: 'scale(1)'
+                            },
+                            '100%': {
+                                textShadow: '4px 4px 8px rgba(0,0,0,0.3), 0 0 25px rgba(255,215,0,0.8)',
+                                transform: 'scale(1.05)'
+                            }
+                        },
+                        marqueeRotate: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' }
+                        },
+                        iconGlow: {
+                            '0%': { 
+                                filter: 'drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.4))',
+                                transform: 'scale(1)'
+                            },
+                            '100%': { 
+                                filter: 'drop-shadow(0 0 50px rgba(255, 215, 0, 1)) drop-shadow(0 0 100px rgba(255, 215, 0, 0.6))',
+                                transform: 'scale(1.02)'
+                            }
+                        },
+                        particleFloat: {
+                            '0%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(180deg)' },
+                            '100%': { transform: 'translateY(0px) rotate(360deg)' }
+                        },
+                        buttonShine: {
+                            '0%': { transform: 'translateX(-100%) skewX(-12deg)' },
+                            '100%': { transform: 'translateX(100%) skewX(-12deg)' }
+                        },
+                        orbFloat: {
+                            '0%': { transform: 'translateY(0px) translateX(0px) scale(1)' },
+                            '25%': { transform: 'translateY(-20px) translateX(10px) scale(1.1)' },
+                            '50%': { transform: 'translateY(-10px) translateX(-5px) scale(0.9)' },
+                            '75%': { transform: 'translateY(-30px) translateX(15px) scale(1.05)' },
+                            '100%': { transform: 'translateY(0px) translateX(0px) scale(1)' }
+                        },
+                        geometricSpin: {
+                            '0%': { transform: 'rotate(0deg) scale(1)' },
+                            '50%': { transform: 'rotate(180deg) scale(1.2)' },
+                            '100%': { transform: 'rotate(360deg) scale(1)' }
+                        },
+                        particleTwinkle: {
+                            '0%': { opacity: '0.3', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.5)' },
+                            '100%': { opacity: '0.3', transform: 'scale(1)' }
+                        },
+                        gradientShift: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' }
+                        },
+                        elegantFadeIn: {
+                            '0%': { 
+                                opacity: '0', 
+                                transform: 'translateY(20px) scale(0.95)',
+                                filter: 'blur(4px)'
+                            },
+                            '100%': { 
+                                opacity: '1', 
+                                transform: 'translateY(0px) scale(1)',
+                                filter: 'blur(0px)'
+                            }
+                        },
+                        elegantSlideUp: {
+                            '0%': { 
+                                opacity: '0', 
+                                transform: 'translateY(40px) scale(0.9)',
+                                filter: 'blur(6px)'
+                            },
+                            '60%': { 
+                                opacity: '0.8', 
+                                transform: 'translateY(-5px) scale(1.02)',
+                                filter: 'blur(1px)'
+                            },
+                            '100%': { 
+                                opacity: '1', 
+                                transform: 'translateY(0px) scale(1)',
+                                filter: 'blur(0px)'
+                            }
+                        },
+                        elegantScale: {
+                            '0%': { 
+                                transform: 'scale(0.8) rotate(-5deg)',
+                                opacity: '0.7'
+                            },
+                            '50%': { 
+                                transform: 'scale(1.05) rotate(2deg)',
+                                opacity: '0.9'
+                            },
+                            '100%': { 
+                                transform: 'scale(1) rotate(0deg)',
+                                opacity: '1'
+                            }
+                        },
+                        elegantGlow: {
+                            '0%': { 
+                                textShadow: '0 0 10px rgba(255, 255, 255, 0.3), 0 0 20px rgba(255, 255, 255, 0.1)',
+                                transform: 'scale(1)'
+                            },
+                            '100%': { 
+                                textShadow: '0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.3)',
+                                transform: 'scale(1.02)'
+                            }
+                        },
+                        smoothFloat: {
+                            '0%': { 
+                                transform: 'translateY(0px) rotate(0deg)',
+                                filter: 'brightness(1)'
+                            },
+                            '50%': { 
+                                transform: 'translateY(-15px) rotate(2deg)',
+                                filter: 'brightness(1.1)'
+                            },
+                            '100%': { 
+                                transform: 'translateY(0px) rotate(0deg)',
+                                filter: 'brightness(1)'
+                            }
+                        },
+                        'orb-float': 'orbFloat 8s ease-in-out infinite',
+                        'geometric-spin': 'geometricSpin 20s linear infinite',
+                        'particle-twinkle': 'particleTwinkle 3s ease-in-out infinite',
+                        'gradient-shift': 'gradientShift 10s ease-in-out infinite',
+                        'elegant-fade-in': 'elegantFadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                        'elegant-slide-up': 'elegantSlideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                        'elegant-scale': 'elegantScale 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                        'elegant-glow': 'elegantGlow 2s ease-in-out infinite alternate',
+                        'smooth-float': 'smoothFloat 3s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        .page.active {
+            display: block;
+        }
+
+        /* Floating Icons Animation */
+        .floating-icon {
+            position: fixed;
+            font-size: 6rem;
+            z-index: 1000;
+            pointer-events: none;
+            animation: floatUp 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .floating-icon.thumbs-down {
+            animation: floatUp 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(80vh) scale(0.8) rotate(0deg);
+                opacity: 1;
+            }
+            10% {
+                transform: translateY(60vh) scale(0.9) rotate(3deg);
+                opacity: 1;
+            }
+            25% {
+                transform: translateY(40vh) scale(1.0) rotate(-2deg);
+                opacity: 1;
+            }
+            40% {
+                transform: translateY(20vh) scale(1.1) rotate(1deg);
+                opacity: 1;
+            }
+            60% {
+                transform: translateY(0vh) scale(1.2) rotate(-1deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translateY(-20vh) scale(1.3) rotate(0.5deg);
+            opacity: 1;
+            }
+            90% {
+                transform: translateY(-40vh) scale(1.4) rotate(0deg);
+            opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-60vh) scale(1.5) rotate(0deg);
+                opacity: 0;
+            }
+        }
+        .main-menu::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
+        }
+        .marquee-lights::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            border: 3px dotted #ffd700;
+            border-radius: 55px;
+            animation: marquee-rotate 4s linear infinite;
+        }
+        .marquee-lights::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px dashed rgba(255,255,255,0.5);
+            border-radius: 60px;
+            animation: marquee-rotate-reverse 6s linear infinite;
+        }
+        
+        /* Elegant Typography */
+        .elegant-title {
+            font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #e2e8f0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+        }
+        
+        .elegant-subtitle {
+            font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .elegant-button {
+            font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .elegant-score {
+            font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.1));
+        }
+        
+        /* Smooth Transitions */
+        .smooth-transition {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .elegant-hover:hover {
+            transform: translateY(-2px) scale(1.02);
+            filter: brightness(1.1) saturate(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .elegant-modal-enter {
+            animation: elegantFadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .elegant-content-enter {
+            animation: elegantSlideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Menu Page -->
+    <div class="page active" id="mainMenu">
+        <div class="main-menu bg-gradient-to-br from-indigo-900 via-indigo-700 to-indigo-500 flex flex-col items-center justify-center p-10 relative overflow-hidden min-h-screen">
+            <!-- Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 via-indigo-700 to-indigo-500"></div>
+            <div class="absolute top-0 left-0 w-full h-full main-menu::before"></div>
+            
+            <!-- Main Title with Family 100 Icon -->
+            <div class="text-center mb-20 z-10 relative">
+                <img src="icon-family-100.png" 
+                     alt="Family 100" 
+                     class="w-80 md:w-96 lg:w-[28rem] h-auto mx-auto mb-8 animate-icon-glow drop-shadow-2xl transition-all duration-500 hover:scale-105"
+                     style="filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.4));">
+                <div class="text-4xl md:text-5xl lg:text-6xl elegant-title animate-elegant-glow font-game">
+                    De' Camaraderie
+                </div>
+    </div>
+
+            <!-- Play Button with Enhanced Effects -->
+            <button onclick="startGame()" 
+                    class="group bg-gradient-to-r from-orange-500 via-orange-400 to-yellow-400 text-white px-20 py-8 text-4xl md:text-5xl elegant-button rounded-full cursor-pointer shadow-2xl smooth-transition elegant-hover uppercase tracking-widest z-10 relative font-game overflow-hidden"
+                    style="box-shadow: 0 15px 35px rgba(255, 107, 53, 0.6), 0 0 20px rgba(255, 215, 0, 0.3);">
+                <!-- Button Background Animation -->
+                <div class="absolute inset-0 bg-gradient-to-r from-yellow-400 via-orange-400 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full"></div>
+                <!-- Button Text -->
+                <span class="relative z-10 group-hover:scale-110 transition-transform duration-300">PLAY</span>
+                <!-- Shine Effect -->
+                <div class="absolute inset-0 -top-2 -left-2 -right-2 -bottom-2 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 rounded-full"></div>
+            </button>
+            
+            <!-- Music Control Button -->
+            <div class="absolute bottom-10 left-10 z-10">
+                <button onclick="toggleMusic()" 
+                        id="musicButton"
+                        class="bg-gradient-to-r from-purple-500 to-purple-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-purple-500/40 elegant-button"
+                        title="Toggle Music">
+                    <span id="musicIcon">🔇</span>
+                </button>
+            </div>
+
+            <!-- Background Music -->
+            <audio id="backgroundMusic" loop>
+                <source src="start-music.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            
+            <!-- Enhanced Decorative Elements -->
+            <div class="absolute top-20 left-20 w-32 h-32 bg-yellow-400/30 rounded-full blur-xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-20 w-40 h-40 bg-orange-400/30 rounded-full blur-xl animate-pulse delay-1000"></div>
+            <div class="absolute top-1/2 left-10 w-24 h-24 bg-white/20 rounded-full blur-lg animate-bounce delay-500"></div>
+            
+            <!-- Additional Floating Elements -->
+            <div class="absolute top-1/4 right-1/4 w-16 h-16 bg-yellow-300/40 rounded-full blur-md animate-bounce delay-700"></div>
+            <div class="absolute bottom-1/3 left-1/3 w-20 h-20 bg-orange-300/40 rounded-full blur-lg animate-pulse delay-300"></div>
+            <div class="absolute top-3/4 left-1/4 w-12 h-12 bg-white/30 rounded-full blur-sm animate-bounce delay-1200"></div>
+            
+            <!-- Animated Background Particles -->
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-yellow-400/60 rounded-full animate-particle-float delay-500"></div>
+                <div class="absolute top-1/2 right-1/3 w-3 h-3 bg-orange-400/60 rounded-full animate-particle-float delay-1000"></div>
+                <div class="absolute bottom-1/4 left-1/2 w-2 h-2 bg-white/60 rounded-full animate-particle-float delay-1500"></div>
+                <div class="absolute top-3/4 right-1/4 w-3 h-3 bg-yellow-300/60 rounded-full animate-particle-float delay-2000"></div>
+                <div class="absolute top-1/3 right-1/2 w-2 h-2 bg-orange-300/60 rounded-full animate-particle-float delay-2500"></div>
+                <div class="absolute bottom-1/3 right-1/5 w-3 h-3 bg-yellow-200/60 rounded-full animate-particle-float delay-3000"></div>
+            </div>
+            
+            <!-- Gradient Overlay for Depth -->
+            <div class="absolute inset-0 bg-gradient-to-br from-transparent via-indigo-500/10 to-transparent"></div>
+            </div>
+    </div>
+
+    <!-- Game Pages (Babak 1-3) -->
+    <div class="page game-page bg-gradient-to-br from-blue-900 via-blue-700 to-blue-600 relative overflow-hidden min-h-screen" id="gameBabak1">
+        <!-- Spotlight Effects -->
+        <div class="absolute w-80 h-80 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 0s; top: 5%; left: 15%;"></div>
+        <div class="absolute w-80 h-80 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 2.5s; top: 55%; right: 10%;"></div>
+       
+        <!-- Game Header -->
+        <div class="flex justify-between items-center p-6 bg-black/40 backdrop-blur-lg">
+            <div class="flex items-center gap-6">
+                <button onclick="previousBabak()" 
+                        class="bg-gradient-to-r from-orange-500 to-orange-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover elegant-button shadow-orange-500/30">
+                    ‹
+                </button>
+                <div class="text-white text-3xl elegant-subtitle text-shadow-lg bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent font-game">
+                    BABAK 1
+            </div>
+                <button onclick="nextBabak()" 
+                        class="bg-gradient-to-r from-orange-500 to-orange-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover elegant-button shadow-orange-500/30">
+                    ›
+            </button>
+        </div>
+            <div class="flex gap-4">
+                <div class="wrong-x w-16 h-16 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-full flex items-center justify-center text-3xl font-bold opacity-30 shadow-lg" id="wrong1">✕</div>
+        </div>
+    </div>
+
+        <!-- Score Section -->
+        <div class="flex flex-col lg:flex-row justify-center items-center gap-6 lg:gap-12 my-8 z-10 relative px-4">
+            <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-8 lg:px-12 py-4 lg:py-6 rounded-3xl text-2xl lg:text-3xl font-bold text-center min-w-48 lg:min-w-56 border-4 border-orange-500 shadow-2xl font-game">
+                TIM HIU: <span id="teamHiuScore" class="text-3xl lg:text-4xl">0</span>
+            </div>
+            <button onclick="addToTeam(1)" 
+                    class="bg-gradient-to-r from-emerald-500 to-emerald-400 text-white w-16 h-16 lg:w-20 lg:h-20 rounded-full text-3xl lg:text-4xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-emerald-500/40">
+                ‹
+            </button>
+            <div class="bg-gradient-to-r from-orange-500 to-orange-400 text-white px-12 lg:px-16 py-6 lg:py-8 rounded-3xl text-3xl lg:text-4xl font-bold text-center min-w-56 lg:min-w-64 border-4 border-yellow-400 shadow-2xl font-game">
+                TOTAL: <span id="babakTotal" class="text-4xl lg:text-5xl">0</span>
+            </div>
+            <button onclick="addToTeam(2)" 
+                    class="bg-gradient-to-r from-emerald-500 to-emerald-400 text-white w-16 h-16 lg:w-20 lg:h-20 rounded-full text-3xl lg:text-4xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-emerald-500/40">
+                ›
+            </button>
+            <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-8 lg:px-12 py-4 lg:py-6 rounded-3xl text-2xl lg:text-3xl font-bold text-center min-w-48 lg:min-w-56 border-4 border-orange-500 shadow-2xl font-game">
+                TIM NURAN: <span id="teamNuranScore" class="text-3xl lg:text-4xl">0</span>
+            </div>
+        </div>
+
+        <!-- Questions Grid -->
+        <div class="flex flex-col gap-6 p-6 max-w-6xl mx-auto z-10 relative" id="questionsGrid">
+            <!-- Questions will be populated by JavaScript -->
+        </div>
+
+        <!-- Answers Grid (hidden by default) -->
+        <div class="hidden flex flex-col gap-6 p-6 max-w-6xl mx-auto z-10 relative" id="answersGrid">
+            <!-- Answers will be populated by JavaScript -->
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex gap-6 z-10">
+            <button onclick="backToQuestions()" 
+                    class="bg-gradient-to-r from-purple-500 to-purple-400 text-white px-10 py-5 rounded-full text-2xl font-bold cursor-pointer flex items-center gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-purple-500/40">
+                <span class="text-3xl">🔙</span> Kembali ke Pertanyaan
+            </button>
+            <button onclick="revealAllAnswers()" 
+                    class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-10 py-5 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-blue-500/40">
+                <span class="text-3xl">👁️</span> Tampilkan Semua
+            </button>
+        </div>
+
+        <!-- Question Button (Left Middle) -->
+        <div class="absolute left-10 top-1/2 transform -translate-y-1/2 z-10">
+            <button onclick="openQuestionModal()" 
+                    class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-8 py-6 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-blue-500/40 font-game">
+                <span class="text-3xl">❓</span>
+            </button>
+    </div>
+
+        <!-- Score Button (Left Bottom) -->
+        <div class="absolute bottom-10 left-10 z-10">
+            <button onclick="openScoreModal()" 
+                    class="bg-gradient-to-r from-green-500 to-green-400 text-white px-8 py-6 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-green-500/40 font-game">
+                <span class="text-3xl">📊</span> Score
+            </button>
+        </div>
+
+        <!-- Action Buttons (Right Middle) -->
+        <div class="absolute right-10 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-10">
+            <button onclick="playApplause()" 
+                    class="bg-gradient-to-r from-green-500 to-green-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-green-500/40 elegant-button"
+                    title="Tepuk Tangan">
+                👏
+            </button>
+            <button onclick="playThumbsDown()" 
+                    class="bg-gradient-to-r from-red-500 to-red-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-red-500/40 elegant-button"
+                    title="Thumbs Down">
+                👎
+            </button>
+            </div>
+
+        <!-- Wrong Button (only during game) -->
+        <button onclick="addWrong()" 
+                class="absolute bottom-10 right-10 bg-gradient-to-r from-red-600 to-red-500 text-white w-20 h-20 rounded-full text-4xl cursor-pointer smooth-transition elegant-hover z-10 shadow-red-500/40">
+            ✕
+        </button>
+        </div>
+
+    <!-- Babak 2 -->
+    <div class="page game-page bg-gradient-to-br from-blue-900 via-blue-700 to-blue-600 relative overflow-hidden min-h-screen" id="gameBabak2">
+        <!-- Spotlight Effects -->
+        <div class="absolute w-80 h-80 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 0s; top: 5%; left: 15%;"></div>
+        <div class="absolute w-80 h-80 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 2.5s; top: 55%; right: 10%;"></div>
+       
+        <!-- Game Header -->
+        <div class="flex justify-between items-center p-6 bg-black/40 backdrop-blur-lg">
+            <div class="flex items-center gap-6">
+                <button onclick="previousBabak()" 
+                        class="bg-gradient-to-r from-orange-500 to-orange-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-orange-500/30">
+                    ‹
+            </button>
+                <div class="text-white text-3xl elegant-subtitle font-bold text-shadow-lg bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent font-game">
+                    BABAK 2
+        </div>
+                <button onclick="nextBabak()" 
+                        class="bg-gradient-to-r from-orange-500 to-orange-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-orange-500/30">
+                    ›
+                </button>
+            </div>
+            <div class="flex gap-4">
+                <div class="wrong-x w-16 h-16 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-full flex items-center justify-center text-3xl font-bold opacity-30 shadow-lg">✕</div>
+            </div>
+        </div>
+
+        <!-- Score Section -->
+        <div class="flex flex-col lg:flex-row justify-center items-center gap-6 lg:gap-12 my-8 z-10 relative px-4">
+            <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-8 lg:px-12 py-4 lg:py-6 rounded-3xl text-2xl lg:text-3xl font-bold text-center min-w-48 lg:min-w-56 border-4 border-orange-500 shadow-2xl font-game">
+                TIM HIU: <span id="teamHiuScore2" class="text-3xl lg:text-4xl">0</span>
+            </div>
+            <button onclick="addToTeam(1)" 
+                    class="bg-gradient-to-r from-emerald-500 to-emerald-400 text-white w-16 h-16 lg:w-20 lg:h-20 rounded-full text-3xl lg:text-4xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-emerald-500/40">
+                ‹
+            </button>
+            <div class="bg-gradient-to-r from-orange-500 to-orange-400 text-white px-12 lg:px-16 py-6 lg:py-8 rounded-3xl text-3xl lg:text-4xl font-bold text-center min-w-56 lg:min-w-64 border-4 border-yellow-400 shadow-2xl font-game">
+                TOTAL: <span id="babakTotal2" class="text-4xl lg:text-5xl">0</span>
+            </div>
+            <button onclick="addToTeam(2)" 
+                    class="bg-gradient-to-r from-emerald-500 to-emerald-400 text-white w-16 h-16 lg:w-20 lg:h-20 rounded-full text-3xl lg:text-4xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-emerald-500/40">
+                ›
+            </button>
+            <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-8 lg:px-12 py-4 lg:py-6 rounded-3xl text-2xl lg:text-3xl font-bold text-center min-w-48 lg:min-w-56 border-4 border-orange-500 shadow-2xl font-game">
+                TIM NURAN: <span id="teamNuranScore2" class="text-3xl lg:text-4xl">0</span>
+            </div>
+        </div>
+
+        <!-- Questions Grid -->
+        <div class="flex flex-col gap-6 p-6 max-w-6xl mx-auto z-10 relative" id="questionsGrid2">
+            <!-- Questions will be populated by JavaScript -->
+        </div>
+
+        <!-- Answers Grid (hidden by default) -->
+        <div class="hidden flex flex-col gap-6 p-6 max-w-6xl mx-auto z-10 relative" id="answersGrid2">
+            <!-- Answers will be populated by JavaScript -->
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex gap-6 z-10">
+            <button onclick="backToQuestions()" 
+                    class="bg-gradient-to-r from-purple-500 to-purple-400 text-white px-10 py-5 rounded-full text-2xl font-bold cursor-pointer flex items-center gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-purple-500/40">
+                <span class="text-3xl">🔙</span> Kembali ke Pertanyaan
+            </button>
+            <button onclick="revealAllAnswers()" 
+                    class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-10 py-5 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-blue-500/40">
+                <span class="text-3xl">👁️</span> Tampilkan Semua
+            </button>
+        </div>
+
+        <!-- Question Button (Left Middle) -->
+        <div class="absolute left-10 top-1/2 transform -translate-y-1/2 z-10">
+            <button onclick="openQuestionModal()" 
+                    class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-8 py-6 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-blue-500/40 font-game">
+                <span class="text-3xl">❓</span>
+            </button>
+    </div>
+
+        <!-- Score Button (Left Bottom) -->
+        <div class="absolute bottom-10 left-10 z-10">
+            <button onclick="openScoreModal()" 
+                    class="bg-gradient-to-r from-green-500 to-green-400 text-white px-8 py-6 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-green-500/40 font-game">
+                <span class="text-3xl">📊</span> Score
+            </button>
+        </div>
+
+        <!-- Action Buttons (Right Middle) -->
+        <div class="absolute right-10 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-10">
+            <button onclick="playApplause()" 
+                    class="bg-gradient-to-r from-green-500 to-green-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-green-500/40 elegant-button"
+                    title="Tepuk Tangan">
+                👏
+            </button>
+            <button onclick="playThumbsDown()" 
+                    class="bg-gradient-to-r from-red-500 to-red-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-red-500/40 elegant-button"
+                    title="Thumbs Down">
+                👎
+            </button>
+            </div>
+
+        <!-- Wrong Button -->
+        </div>
+
+        <!-- Wrong Button (only during game) -->
+        <button onclick="addWrong()" 
+                class="absolute bottom-10 right-10 bg-gradient-to-r from-red-600 to-red-500 text-white w-20 h-20 rounded-full text-4xl cursor-pointer smooth-transition elegant-hover z-10 shadow-red-500/40">
+            ✕
+        </button>
+        </div>
+
+    <!-- Babak 3 -->
+    <div class="page game-page bg-gradient-to-br from-blue-900 via-blue-700 to-blue-600 relative overflow-hidden min-h-screen" id="gameBabak3">
+        <!-- Spotlight Effects -->
+        <div class="absolute w-80 h-80 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 0s; top: 5%; left: 15%;"></div>
+        <div class="absolute w-80 h-80 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 2.5s; top: 55%; right: 10%;"></div>
+       
+        <!-- Game Header -->
+        <div class="flex justify-between items-center p-6 bg-black/40 backdrop-blur-lg">
+            <div class="flex items-center gap-6">
+                <button onclick="previousBabak()" 
+                        class="bg-gradient-to-r from-orange-500 to-orange-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-orange-500/30">
+                    ‹
+            </button>
+                <div class="text-white text-3xl font-bold elegant-subtitle text-shadow-lg bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent font-game">
+                    BABAK 3
+        </div>
+                <button onclick="nextBabak()" 
+                        class="bg-gradient-to-r from-orange-500 to-orange-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-orange-500/30">
+                    ›
+                </button>
+            </div>
+            <div class="flex gap-4">
+                <div class="wrong-x w-16 h-16 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-full flex items-center justify-center text-3xl font-bold opacity-30 shadow-lg">✕</div>
+        </div>
+        </div>
+
+        <!-- Score Section -->
+        <div class="flex flex-col lg:flex-row justify-center items-center gap-6 lg:gap-12 my-8 z-10 relative px-4">
+            <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-8 lg:px-12 py-4 lg:py-6 rounded-3xl text-2xl lg:text-3xl font-bold text-center min-w-48 lg:min-w-56 border-4 border-orange-500 shadow-2xl font-game">
+                TIM HIU: <span id="teamHiuScore3" class="text-3xl lg:text-4xl">0</span>
+            </div>
+            <button onclick="addToTeam(1)" 
+                    class="bg-gradient-to-r from-emerald-500 to-emerald-400 text-white w-16 h-16 lg:w-20 lg:h-20 rounded-full text-3xl lg:text-4xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-emerald-500/40">
+                ‹
+            </button>
+            <div class="bg-gradient-to-r from-orange-500 to-orange-400 text-white px-12 lg:px-16 py-6 lg:py-8 rounded-3xl text-3xl lg:text-4xl font-bold text-center min-w-56 lg:min-w-64 border-4 border-yellow-400 shadow-2xl font-game">
+                TOTAL: <span id="babakTotal3" class="text-4xl lg:text-5xl">0</span>
+        </div>
+            <button onclick="addToTeam(2)" 
+                    class="bg-gradient-to-r from-emerald-500 to-emerald-400 text-white w-16 h-16 lg:w-20 lg:h-20 rounded-full text-3xl lg:text-4xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg font-bold shadow-emerald-500/40">
+                ›
+            </button>
+            <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-8 lg:px-12 py-4 lg:py-6 rounded-3xl text-2xl lg:text-3xl font-bold text-center min-w-48 lg:min-w-56 border-4 border-orange-500 shadow-2xl font-game">
+                TIM NURAN: <span id="teamNuranScore3" class="text-3xl lg:text-4xl">0</span>
+            </div>
+    </div>
+
+        <!-- Questions Grid -->
+        <div class="flex flex-col gap-6 p-6 max-w-6xl mx-auto z-10 relative" id="questionsGrid3">
+            <!-- Questions will be populated by JavaScript -->
+        </div>
+
+        <!-- Answers Grid (hidden by default) -->
+        <div class="hidden flex flex-col gap-6 p-6 max-w-6xl mx-auto z-10 relative" id="answersGrid3">
+            <!-- Answers will be populated by JavaScript -->
+            </div>
+
+        <!-- Bottom Controls -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex gap-6 z-10">
+            <button onclick="backToQuestions()" 
+                    class="bg-gradient-to-r from-purple-500 to-purple-400 text-white px-10 py-5 rounded-full text-2xl font-bold cursor-pointer flex items-center gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-purple-500/40">
+                <span class="text-3xl">🔙</span> Kembali ke Pertanyaan
+            </button>
+            <button onclick="revealAllAnswers()" 
+                    class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-10 py-5 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-blue-500/40">
+                <span class="text-3xl">👁️</span> Tampilkan Semua
+            </button>
+            </div>
+
+        <!-- Question Button (Left Middle) -->
+        <div class="absolute left-10 top-1/2 transform -translate-y-1/2 z-10">
+            <button onclick="openQuestionModal()" 
+                    class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-8 py-6 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-blue-500/40 font-game">
+                <span class="text-3xl">❓</span>
+            </button>
+        </div>
+
+        <!-- Score Button (Left Bottom) -->
+        <div class="absolute bottom-10 left-10 z-10">
+            <button onclick="openScoreModal()" 
+                    class="bg-gradient-to-r from-green-500 to-green-400 text-white px-8 py-6 rounded-full text-2xl elegant-button cursor-pointer flex items-center gap-4 smooth-transition elegant-hover shadow-green-500/40 font-game">
+                <span class="text-3xl">📊</span> Score
+            </button>
+        </div>
+
+        <!-- Action Buttons (Right Middle) -->
+        <div class="absolute right-10 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-10">
+            <button onclick="playApplause()" 
+                    class="bg-gradient-to-r from-green-500 to-green-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-green-500/40 elegant-button"
+                    title="Tepuk Tangan">
+                👏
+            </button>
+            <button onclick="playThumbsDown()" 
+                    class="bg-gradient-to-r from-red-500 to-red-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-red-500/40 elegant-button"
+                    title="Thumbs Down">
+                👎
+            </button>
+        </div>
+
+        <!-- Wrong Button (only during game) -->
+        <button onclick="addWrong()" 
+                class="absolute bottom-10 right-10 bg-gradient-to-r from-red-600 to-red-500 text-white w-20 h-20 rounded-full text-4xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg z-10 shadow-red-500/40">
+            ✕
+            </button>
+        </div>
+
+
+    <!-- Question Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="questionModal">
+        <div class="bg-gradient-to-br from-white to-gray-50 p-16 rounded-3xl text-center max-w-4xl mx-5 shadow-2xl border-4 border-blue-500 relative">
+            <!-- Close Button -->
+            <button onclick="closeQuestionModal()" 
+                    class="absolute top-6 right-6 bg-gradient-to-r from-red-500 to-red-400 text-white w-12 h-12 rounded-full text-2xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg z-50 shadow-red-500/40">
+                ✕
+            </button>
+
+            <!-- Question Title -->
+            <h2 id="questionModalTitle" class="text-blue-900 mb-8 text-3xl md:text-4xl elegant-subtitle font-game">Babak 1 - Pertanyaan 1</h2>
+            
+            <!-- Question Text -->
+            <p id="questionModalText" class="text-gray-600 text-xl md:text-2xl leading-relaxed mb-8 font-medium">Sebutkan hal-hal yang biasa dilakukan saat liburan!</p>
+            
+            <!-- Close Button -->
+            <button onclick="closeQuestionModal()" 
+                    class="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-12 py-5 rounded-full text-2xl elegant-button cursor-pointer smooth-transition elegant-hover shadow-blue-500/40 font-game">
+                Tutup
+            </button>
+            </div>
+    </div>
+
+    <!-- Wrong Action Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="wrongActionModal">
+        <div class="bg-gradient-to-br from-red-900 via-red-700 to-red-600 p-16 rounded-3xl text-center max-w-2xl mx-5 shadow-2xl border-4 border-red-400 relative">
+            <!-- Close Button -->
+            <button onclick="closeWrongActionModal()" 
+                    class="absolute top-6 right-6 bg-gradient-to-r from-gray-500 to-gray-400 text-white w-12 h-12 rounded-full text-2xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg z-50 shadow-gray-500/40">
+                ✕
+            </button>
+
+            <!-- Modal Title -->
+            <h2 class="text-white mb-8 text-3xl md:text-4xl elegant-subtitle font-game">PILIH TIM YANG SALAH</h2>
+            
+            <!-- Team Selection -->
+            <div class="flex flex-col md:flex-row gap-8 mb-8">
+                <!-- Team Hiu -->
+                <button onclick="selectWrongTeam(1)" 
+                        class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-12 py-8 rounded-3xl text-center shadow-2xl border-4 border-orange-500 font-game smooth-transition elegant-hover">
+                    <div class="text-2xl md:text-3xl text-white mb-4 font-bold">TIM HIU</div>
+                    <div class="text-4xl md:text-5xl elegant-score">-10 POINT</div>
+            </button>
+                
+                <!-- Team Nuran -->
+                <button onclick="selectWrongTeam(2)" 
+                        class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-12 py-8 rounded-3xl text-center shadow-2xl border-4 border-orange-500 font-game smooth-transition elegant-hover">
+                    <div class="text-2xl md:text-3xl text-white mb-4 font-bold">TIM NURAN</div>
+                    <div class="text-4xl md:text-5xl elegant-score">-10 POINT</div>
+            </button>
+            </div>
+
+            <!-- Cancel Button -->
+            <button onclick="closeWrongActionModal()" 
+                    class="bg-gradient-to-r from-gray-500 to-gray-400 text-white px-8 py-4 rounded-full text-xl elegant-button cursor-pointer smooth-transition elegant-hover shadow-gray-500/40 font-game">
+                Batal
+            </button>
+            </div>
+        </div>
+
+    <!-- Wrong Action Display Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="wrongActionDisplayModal">
+        <div class="bg-gradient-to-br from-red-900 via-red-700 to-red-600 p-16 rounded-3xl text-center max-w-4xl mx-5 shadow-2xl border-4 border-red-400 relative">
+            <!-- Action Display -->
+            <div class="text-white mb-8">
+                <div class="text-4xl md:text-5xl text-white mb-4 font-bold font-game" id="wrongActionTitle">TIM HIU SALAH!</div>
+                <div class="text-2xl md:text-3xl text-white mb-6 font-bold" id="wrongActionMessage">Tim Hiu kehilangan 10 poin!</div>
+                <div class="text-6xl md:text-7xl mb-8" id="wrongActionEmoji">😱</div>
+        </div>
+
+            <!-- Close Button -->
+            <button onclick="closeWrongActionDisplayModal()" 
+                    class="bg-gradient-to-r from-orange-500 to-orange-400 text-white px-12 py-5 rounded-full text-2xl elegant-button cursor-pointer smooth-transition elegant-hover shadow-orange-500/40 font-game">
+                OK
+            </button>
+        </div>
+        </div>
+
+    <!-- Score Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="scoreModal">
+        <div class="bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-800 flex flex-col items-center justify-center text-center relative p-12 overflow-hidden w-full h-full">
+            <!-- Modern Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-blue-900/60 to-indigo-800/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
+            
+            <!-- Animated Background Elements -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+                <!-- Floating Orbs -->
+                <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-blue-400/20 to-indigo-400/20 rounded-full blur-3xl animate-orb-float"></div>
+                <div class="absolute top-3/4 right-1/4 w-80 h-80 bg-gradient-to-r from-indigo-400/20 to-slate-400/20 rounded-full blur-3xl animate-orb-float delay-1000"></div>
+                <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-gradient-to-r from-slate-400/20 to-blue-400/20 rounded-full blur-3xl animate-orb-float delay-2000"></div>
+                
+                <!-- Particle Effects -->
+                <div class="absolute top-1/4 right-1/2 w-2 h-2 bg-white/30 rounded-full animate-particle-twinkle delay-500"></div>
+                <div class="absolute top-1/2 left-1/4 w-3 h-3 bg-blue-300/40 rounded-full animate-particle-twinkle delay-1000"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-2 h-2 bg-indigo-300/40 rounded-full animate-particle-twinkle delay-1500"></div>
+                <div class="absolute bottom-1/2 left-1/2 w-3 h-3 bg-slate-300/40 rounded-full animate-particle-twinkle delay-2000"></div>
+        </div>
+            <!-- Close Button -->
+            <button onclick="closeScoreModal()" 
+                    class="absolute top-6 right-6 bg-gradient-to-r from-red-500 to-red-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg z-50 shadow-red-500/40">
+                ✕
+            </button>
+
+            <!-- Spotlight Effects -->
+            <div class="absolute top-5 left-15 w-96 h-96 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 0s;"></div>
+            <div class="absolute top-55 right-10 w-96 h-96 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 2.5s;"></div>
+           
+            <!-- Final Logo with Family 100 Icon -->
+            <div class="text-center mb-16 relative z-10">
+                <img src="icon-family-100.png" 
+                     alt="Family 100" 
+                     class="w-80 md:w-96 lg:w-[28rem] h-auto mx-auto mb-8 animate-icon-glow drop-shadow-2xl transition-all duration-500 hover:scale-105"
+                     style="filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.4));">
+        </div>
+
+            <!-- Final Title -->
+            <div class="text-orange-500 text-4xl md:text-5xl elegant-title mb-12 animate-elegant-glow font-game relative z-10 elegant-content-enter">
+                SCORE SEMENTARA
+    </div>
+
+            <!-- Final Scores Container -->
+            <div class="flex flex-col md:flex-row gap-8 md:gap-24 mb-16 relative z-10">
+                <!-- Marquee Lights Effect -->
+                <div class="marquee-lights absolute -top-8 -left-8 -right-8 -bottom-8 border-4 border-yellow-400 rounded-3xl bg-gradient-to-r from-orange-500 to-orange-400 p-2"></div>
+                
+                <!-- Team Hiu Score -->
+                <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-12 py-16 rounded-3xl text-center shadow-2xl border-8 border-orange-500 relative z-20 font-game"
+                     style="box-shadow: 0 15px 50px rgba(255, 215, 0, 0.5); transform: perspective(1000px) rotateY(8deg);">
+                    <div class="text-3xl md:text-4xl text-white mb-6 font-bold">TIM HIU</div>
+                    <div class="text-6xl md:text-7xl elegant-score animate-elegant-glow" 
+                         id="modalTeamHiu">0</div>
+            </div>
+
+                <!-- Team Nuran Score -->
+                <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-12 py-16 rounded-3xl text-center shadow-2xl border-8 border-orange-500 relative z-20 font-game"
+                     style="box-shadow: 0 15px 50px rgba(255, 215, 0, 0.5); transform: perspective(1000px) rotateY(-8deg);">
+                    <div class="text-3xl md:text-4xl text-white mb-6 font-bold">TIM NURAN</div>
+                    <div class="text-6xl md:text-7xl elegant-score animate-elegant-glow" 
+                         id="modalTeamNuran">0</div>
+            </div>
+        </div>
+
+        </div>
+        </div>
+
+    <!-- Final Score Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="finalScoreModal">
+        <div class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800 flex flex-col items-center justify-center text-center relative p-12 overflow-hidden w-full h-full">
+            <!-- Modern Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/80 via-purple-900/60 to-pink-800/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
+            
+            <!-- Animated Background Elements -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+                <!-- Floating Orbs -->
+                <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-orb-float"></div>
+                <div class="absolute top-3/4 right-1/4 w-80 h-80 bg-gradient-to-r from-indigo-400/20 to-purple-400/20 rounded-full blur-3xl animate-orb-float delay-1000"></div>
+                <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-gradient-to-r from-pink-400/20 to-indigo-400/20 rounded-full blur-3xl animate-orb-float delay-2000"></div>
+                
+                <!-- Particle Effects -->
+                <div class="absolute top-1/4 right-1/2 w-2 h-2 bg-white/30 rounded-full animate-particle-twinkle delay-500"></div>
+                <div class="absolute top-1/2 left-1/4 w-3 h-3 bg-purple-300/40 rounded-full animate-particle-twinkle delay-1000"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-2 h-2 bg-pink-300/40 rounded-full animate-particle-twinkle delay-1500"></div>
+                <div class="absolute bottom-1/2 left-1/2 w-3 h-3 bg-indigo-300/40 rounded-full animate-particle-twinkle delay-2000"></div>
+        </div>
+
+            <!-- Spotlight Effects -->
+            <div class="absolute top-5 left-15 w-96 h-96 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 0s;"></div>
+            <div class="absolute top-55 right-10 w-96 h-96 bg-white/12 rounded-full animate-spotlight" style="animation-delay: 2.5s;"></div>
+           
+            <!-- Final Logo with Family 100 Icon -->
+            <div class="text-center mb-16 relative z-10">
+                <img src="icon-family-100.png" 
+                     alt="Family 100" 
+                     class="w-80 md:w-96 lg:w-[28rem] h-auto mx-auto mb-8 animate-icon-glow drop-shadow-2xl transition-all duration-500 hover:scale-105"
+                     style="filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.4));">
+    </div>
+
+            <!-- Final Title -->
+            <div class="text-yellow-400 text-4xl md:text-5xl elegant-title mb-12 animate-elegant-glow font-game relative z-10 elegant-content-enter">
+                SCORE FINAL
+            </div>
+
+            <!-- Final Scores Container -->
+            <div class="flex flex-col md:flex-row gap-8 md:gap-24 mb-16 relative z-10">
+                <!-- Marquee Lights Effect -->
+                <div class="marquee-lights absolute -top-8 -left-8 -right-8 -bottom-8 border-4 border-yellow-400 rounded-3xl bg-gradient-to-r from-purple-500 to-purple-400 p-2"></div>
+                
+                <!-- Team Hiu Score -->
+                <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-12 py-16 rounded-3xl text-center shadow-2xl border-8 border-purple-500 relative z-20 font-game"
+                     style="box-shadow: 0 15px 50px rgba(255, 215, 0, 0.5); transform: perspective(1000px) rotateY(8deg);">
+                    <div class="text-3xl md:text-4xl text-white mb-6 font-bold">TIM HIU</div>
+                    <div class="text-6xl md:text-7xl elegant-score animate-elegant-glow" 
+                         id="finalTeamHiu">0</div>
+            </div>
+
+                <!-- Team Nuran Score -->
+                <div class="bg-gradient-to-r from-yellow-400 to-yellow-300 text-gray-900 px-12 py-16 rounded-3xl text-center shadow-2xl border-8 border-purple-500 relative z-20 font-game"
+                     style="box-shadow: 0 15px 50px rgba(255, 215, 0, 0.5); transform: perspective(1000px) rotateY(-8deg);">
+                    <div class="text-3xl md:text-4xl text-white mb-6 font-bold">TIM NURAN</div>
+                    <div class="text-6xl md:text-7xl elegant-score animate-elegant-glow" 
+                         id="finalTeamNuran">0</div>
+            </div>
+        </div>
+
+            <!-- Action Buttons Left -->
+            <div class="absolute left-10 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-10">
+                <button onclick="openWinnerModal()" 
+                        class="bg-gradient-to-r from-yellow-500 to-amber-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-yellow-500/40 elegant-button"
+                        title="Lihat Pemenang">
+                    🏆
+                </button>
+                <button onclick="openLoserModal()" 
+                        class="bg-gradient-to-r from-gray-500 to-slate-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-gray-500/40 elegant-button"
+                        title="Lihat Tim Kalah">
+                    😔
+                </button>
+        </div>
+
+            <!-- Action Buttons Right -->
+            <div class="absolute right-10 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-10">
+                <button onclick="playApplause()" 
+                        class="bg-gradient-to-r from-green-500 to-green-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-green-500/40 elegant-button"
+                        title="Tepuk Tangan">
+                    👏
+                </button>
+                <button onclick="playThumbsDown()" 
+                        class="bg-gradient-to-r from-red-500 to-red-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer smooth-transition elegant-hover shadow-red-500/40 elegant-button"
+                        title="Thumbs Down">
+                    👎
+                </button>
+            </div>
+
+            <!-- Control Button -->
+            <div class="flex justify-center z-10">
+                <button onclick="resetGame()" 
+                        class="bg-gradient-to-r from-purple-500 to-purple-400 text-white px-12 py-6 text-3xl elegant-button rounded-full cursor-pointer smooth-transition elegant-hover shadow-purple-500/40 font-game">
+                    RESET GAME
+            </button>
+            </div>
+        </div>
+        </div>
+
+    <!-- Winner Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="winnerModal">
+        <div class="bg-gradient-to-br from-yellow-900 via-amber-800 to-orange-700 flex flex-col items-center justify-center text-center relative p-12 overflow-hidden w-full h-full">
+            <!-- Modern Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-br from-yellow-900/80 via-amber-800/60 to-orange-700/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
+            
+            <!-- Animated Background Elements -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+                <!-- Floating Orbs -->
+                <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-yellow-400/20 to-amber-400/20 rounded-full blur-3xl animate-orb-float"></div>
+                <div class="absolute top-3/4 right-1/4 w-80 h-80 bg-gradient-to-r from-amber-400/20 to-orange-400/20 rounded-full blur-3xl animate-orb-float delay-1000"></div>
+                <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-gradient-to-r from-orange-400/20 to-yellow-400/20 rounded-full blur-3xl animate-orb-float delay-2000"></div>
+                
+                <!-- Particle Effects -->
+                <div class="absolute top-1/4 right-1/2 w-2 h-2 bg-white/30 rounded-full animate-particle-twinkle delay-500"></div>
+                <div class="absolute top-1/2 left-1/4 w-3 h-3 bg-yellow-300/40 rounded-full animate-particle-twinkle delay-1000"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-2 h-2 bg-amber-300/40 rounded-full animate-particle-twinkle delay-1500"></div>
+                <div class="absolute bottom-1/2 left-1/2 w-3 h-3 bg-orange-300/40 rounded-full animate-particle-twinkle delay-2000"></div>
+    </div>
+
+            <!-- Close Button -->
+            <button onclick="closeWinnerModal()" 
+                    class="absolute top-6 right-6 bg-gradient-to-r from-red-500 to-red-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg z-50 shadow-red-500/40">
+                ✕
+            </button>
+
+            <!-- Winner Content -->
+            <div class="text-center mb-16 relative z-10">
+                <div class="text-6xl md:text-8xl mb-8 animate-bounce">🏆</div>
+                <div class="text-yellow-300 text-5xl md:text-6xl elegant-title mb-8 animate-elegant-glow font-game elegant-content-enter">
+                    PEMENANG!
+            </div>
+                <div class="text-white text-4xl md:text-5xl mb-4 font-bold font-game" id="winnerTeamName">
+                    TIM HIU
+            </div>
+                <div class="text-yellow-300 text-6xl md:text-7xl elegant-score animate-elegant-glow font-game" 
+                     id="winnerScore">0</div>
+        </div>
+
+            <!-- Control Button -->
+            <div class="flex justify-center z-10">
+                <button onclick="closeWinnerModal()" 
+                        class="bg-gradient-to-r from-yellow-500 to-amber-400 text-white px-12 py-6 text-3xl elegant-button rounded-full cursor-pointer smooth-transition elegant-hover shadow-yellow-500/40 font-game">
+                    TUTUP
+                </button>
+            </div>
+            </div>
+        </div>
+
+    <!-- Loser Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="loserModal">
+        <div class="bg-gradient-to-br from-gray-900 via-slate-800 to-gray-700 flex flex-col items-center justify-center text-center relative p-12 overflow-hidden w-full h-full">
+            <!-- Modern Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-br from-gray-900/80 via-slate-800/60 to-gray-700/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
+            
+            <!-- Animated Background Elements -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+                <!-- Floating Orbs -->
+                <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-gray-400/20 to-slate-400/20 rounded-full blur-3xl animate-orb-float"></div>
+                <div class="absolute top-3/4 right-1/4 w-80 h-80 bg-gradient-to-r from-slate-400/20 to-gray-400/20 rounded-full blur-3xl animate-orb-float delay-1000"></div>
+                <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-gradient-to-r from-gray-400/20 to-slate-400/20 rounded-full blur-3xl animate-orb-float delay-2000"></div>
+                
+                <!-- Particle Effects -->
+                <div class="absolute top-1/4 right-1/2 w-2 h-2 bg-white/30 rounded-full animate-particle-twinkle delay-500"></div>
+                <div class="absolute top-1/2 left-1/4 w-3 h-3 bg-gray-300/40 rounded-full animate-particle-twinkle delay-1000"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-2 h-2 bg-slate-300/40 rounded-full animate-particle-twinkle delay-1500"></div>
+                <div class="absolute bottom-1/2 left-1/2 w-3 h-3 bg-gray-300/40 rounded-full animate-particle-twinkle delay-2000"></div>
+    </div>
+
+            <!-- Close Button -->
+            <button onclick="closeLoserModal()" 
+                    class="absolute top-6 right-6 bg-gradient-to-r from-red-500 to-red-400 text-white w-16 h-16 rounded-full text-3xl cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-lg z-50 shadow-red-500/40">
+                ✕
+            </button>
+
+            <!-- Loser Content -->
+            <div class="text-center mb-16 relative z-10">
+                <div class="text-6xl md:text-8xl mb-8 animate-bounce">😔</div>
+                <div class="text-gray-300 text-5xl md:text-6xl elegant-title mb-8 animate-elegant-glow font-game elegant-content-enter">
+                    TIM YANG KALAH
+                </div>
+                <div class="text-white text-4xl md:text-5xl mb-4 font-bold font-game" id="loserTeamName">
+                    TIM NURAN
+                </div>
+                <div class="text-gray-300 text-6xl md:text-7xl elegant-score animate-elegant-glow font-game" 
+                     id="loserScore">0</div>
+        </div>
+
+            <!-- Control Button -->
+            <div class="flex justify-center z-10">
+                <button onclick="closeLoserModal()" 
+                        class="bg-gradient-to-r from-gray-500 to-slate-400 text-white px-12 py-6 text-3xl elegant-button rounded-full cursor-pointer smooth-transition elegant-hover shadow-gray-500/40 font-game">
+                    TUTUP
+                </button>
+            </div>
+            </div>
+    </div>
+
+    <!-- Game Completion Validation Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="gameCompletionModal">
+        <div class="bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-700 flex flex-col items-center justify-center text-center relative p-12 overflow-hidden w-full h-full">
+            <!-- Modern Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/80 via-purple-800/60 to-pink-700/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
+            
+            <!-- Animated Background Elements -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+                <!-- Floating Orbs -->
+                <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-orb-float"></div>
+                <div class="absolute top-3/4 right-1/4 w-80 h-80 bg-gradient-to-r from-indigo-400/20 to-purple-400/20 rounded-full blur-3xl animate-orb-float delay-1000"></div>
+                <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-gradient-to-r from-pink-400/20 to-indigo-400/20 rounded-full blur-3xl animate-orb-float delay-2000"></div>
+                
+                <!-- Particle Effects -->
+                <div class="absolute top-1/4 right-1/2 w-2 h-2 bg-white/30 rounded-full animate-particle-twinkle delay-500"></div>
+                <div class="absolute top-1/2 left-1/4 w-3 h-3 bg-purple-300/40 rounded-full animate-particle-twinkle delay-1000"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-2 h-2 bg-pink-300/40 rounded-full animate-particle-twinkle delay-1500"></div>
+                <div class="absolute bottom-1/2 left-1/2 w-3 h-3 bg-indigo-300/40 rounded-full animate-particle-twinkle delay-2000"></div>
+            </div>
+
+            <!-- Validation Content -->
+            <div class="text-center mb-16 relative z-10">
+                <div class="text-6xl md:text-8xl mb-8 animate-bounce">🎯</div>
+                <div class="text-white text-4xl md:text-5xl elegant-title mb-8 animate-elegant-glow font-game elegant-content-enter">
+                    SELESAIKAN GAME?
+                </div>
+                <div class="text-gray-200 text-2xl md:text-3xl elegant-subtitle mb-4 font-game">
+                    Apakah Anda yakin ingin menyelesaikan game?
+                </div>
+                <div class="text-gray-300 text-xl md:text-2xl font-game">
+                    Setelah ini, Anda akan melihat skor final dan dapat mereset game.
+            </div>
+        </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-8 z-10">
+                <button onclick="cancelGameCompletion()" 
+                        class="bg-gradient-to-r from-gray-500 to-slate-400 text-white px-12 py-6 text-2xl elegant-button rounded-full cursor-pointer smooth-transition elegant-hover shadow-gray-500/40 font-game">
+                    BATAL
+                </button>
+                <button onclick="confirmGameCompletion()" 
+                        class="bg-gradient-to-r from-green-500 to-emerald-400 text-white px-12 py-6 text-2xl elegant-button rounded-full cursor-pointer smooth-transition elegant-hover shadow-green-500/40 font-game">
+                    SELESAIKAN
+                </button>
+            </div>
+        </div>
+        </div>
+
+    <!-- Back to Main Menu Validation Modal -->
+    <div class="hidden fixed inset-0 bg-black/90 z-50 items-center justify-center backdrop-blur-sm" id="backToMainMenuModal">
+        <div class="bg-gradient-to-br from-red-900 via-red-800 to-red-700 flex flex-col items-center justify-center text-center relative p-12 overflow-hidden w-full h-full">
+            <!-- Modern Background Effects -->
+            <div class="absolute inset-0 bg-gradient-to-br from-red-900/80 via-red-800/60 to-red-700/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
+            
+            <!-- Animated Background Elements -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+                <!-- Floating Orbs -->
+                <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-red-400/20 to-orange-400/20 rounded-full blur-3xl animate-orb-float"></div>
+                <div class="absolute top-3/4 right-1/4 w-80 h-80 bg-gradient-to-r from-orange-400/20 to-red-400/20 rounded-full blur-3xl animate-orb-float delay-1000"></div>
+                <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-gradient-to-r from-orange-400/20 to-red-400/20 rounded-full blur-3xl animate-orb-float delay-2000"></div>
+                
+                <!-- Particle Effects -->
+                <div class="absolute top-1/4 right-1/2 w-2 h-2 bg-white/30 rounded-full animate-particle-twinkle delay-500"></div>
+                <div class="absolute top-1/2 left-1/4 w-3 h-3 bg-red-300/40 rounded-full animate-particle-twinkle delay-1000"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-2 h-2 bg-orange-300/40 rounded-full animate-particle-twinkle delay-1500"></div>
+                <div class="absolute bottom-1/2 left-1/2 w-3 h-3 bg-red-300/40 rounded-full animate-particle-twinkle delay-2000"></div>
+            </div>
+
+            <!-- Validation Content -->
+            <div class="text-center mb-16 relative z-10">
+                <div class="text-6xl md:text-8xl mb-8 animate-bounce">⚠️</div>
+                <div class="text-white text-4xl md:text-5xl elegant-title mb-8 animate-elegant-glow font-game elegant-content-enter">
+                    MUNDUR KE MENU?
+                </div>
+                <div class="text-gray-200 text-2xl md:text-3xl elegant-subtitle mb-4 font-game">
+                    Apakah Anda yakin ingin mundur ke menu utama?
+                </div>
+                <div class="text-gray-300 text-xl md:text-2xl font-game">
+                    Semua progress game akan hilang dan game akan direset dari awal.
+        </div>
+    </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-8 z-10">
+                <button onclick="cancelBackToMainMenu()" 
+                        class="bg-gradient-to-r from-gray-500 to-slate-400 text-white px-12 py-6 text-2xl elegant-button rounded-full cursor-pointer smooth-transition elegant-hover shadow-gray-500/40 font-game">
+                    BATAL
+                </button>
+                <button onclick="confirmBackToMainMenu()" 
+                        class="bg-gradient-to-r from-red-500 to-red-400 text-white px-12 py-6 text-2xl elegant-button rounded-full cursor-pointer smooth-transition elegant-hover shadow-red-500/40 font-game">
+                    MULAI ULANG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBabak = 1;
+        let currentQuestion = 1;
+        let wrongCount = 0;
+        let teamScores = [0, 0]; // Team Hiu, Team Nuran
+        let babakTotals = [0, 0, 0]; // Total points per babak
+        let isMusicPlaying = false; // Music state
+        let revealedAnswers = {}; // Store revealed answers: {babak_question_answer: true}
+        let displayAnswers = {}; // Store display answers (no points): {babak_question_answer: true}
+        let currentQuestionData = null; // Store current question data for modal
+
+        const gameData = {
+            1: {
+                questions: [
+                    {
+                question: "Sebutkan planet di tata surya yang dekat dengan Matahari",
+                answers: [
+                            { text: "Merkurius", points: 45 },
+                            { text: "Venus", points: 20 },
+                            { text: "Bumi", points: 15 },
+                            { text: "Mars", points: 10 },
+                    { text: "Jupiter", points: 10 }
+                ]
+            },
+                    {
+                question: "Hal apa saja yang dipertimbangkan panitia saat mengadakan pensi?",
+                answers: [
+                            { text: "Biaya", points: 45 },
+                            { text: "Cuaca", points: 20 },
+                            { text: "Lokasi", points: 15 },
+                            { text: "Bintang tamu", points: 10 },
+                    { text: "Tema", points: 10 }
+                ]
+            },
+                    {
+                question: "Sebutkan hewan yang bertelur",
+                answers: [
+                            { text: "Ayam", points: 45 },
+                            { text: "Bebek", points: 20 },
+                            { text: "Burung", points: 15 },
+                            { text: "Ular", points: 10 },
+                            { text: "Penyu", points: 10 }
+                        ]
+                    }
+                ]
+            },
+            2: {
+                questions: [
+                    {
+                question: "Secara spesifik apa penyebab alergi yang dialami seseorang?",
+                answers: [
+                            { text: "Debu", points: 90 },
+                            { text: "Dingin", points: 40 },
+                            { text: "Obat", points: 30 },
+                            { text: "Udang", points: 20 },
+                    { text: "Ikan", points: 20 }
+                ]
+            },
+                    {
+                question: "Apa yang penyanyi lakukan agar suaranya tetap prima?",
+                answers: [
+                            { text: "Latihan vokal", points: 90 },
+                            { text: "Minum air putih", points: 40 },
+                            { text: "Olahraga", points: 30 },
+                            { text: "Tidak merokok", points: 20 },
+                    { text: "Tidur cukup", points: 20 }
+                ]
+            },
+                    {
+                question: "Sebutkan benda bersejarah yang masih bisa dilihat sampai sekarang",
+                answers: [
+                            { text: "Piramida Mesir", points: 90 },
+                            { text: "Tembok Cina", points: 40 },
+                            { text: "Menara Pisa", points: 30 },
+                            { text: "Colosseum Roma", points: 20 },
+                            { text: "Candi Borobudur", points: 20 }
+                        ]
+                    }
+                ]
+            },
+            3: {
+                questions: [
+                    {
+                question: "Binatang dari huruf \"K\"",
+                answers: [
+                            { text: "Kucing", points: 45 },
+                            { text: "Kelinci", points: 20 },
+                            { text: "Kangguru", points: 15 },
+                            { text: "Kambing", points: 10 },
+                            { text: "Kelelawar", points: 10 }
+                        ]
+                    },
+                    {
+                question: "Apa yang dilakukan penyanyi saat lupa lirik lagu?",
+                answers: [
+                            { text: "Kasih ke penonton", points: 45 },
+                            { text: "Ganti lirik", points: 20 },
+                            { text: "Ajak joget", points: 15 },
+                            { text: "Tepuk tangan", points: 10 },
+                    { text: "Ganti lagu", points: 10 }
+                        ]
+                    },
+                    {
+                        question: "Sebutkan makanan yang sering jadi penyelamat di tanggal tua",
+                        answers: [
+                            { text: "Indomie", points: 45 },
+                            { text: "Nasi telur", points: 20 },
+                            { text: "Nasi kecap", points: 15 },
+                            { text: "Gorengan", points: 10 },
+                            { text: "Kerupuk", points: 10 }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function startGame() {
+            // Hide music button and mute music when starting game
+            hideMusicButton();
+            muteMusic();
+            
+            showPage('gameBabak1');
+            initializeBabak(1);
+            // Show wrong buttons when game starts
+            showWrongButtons();
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function initializeBabak(babak) {
+            const questions = gameData[babak].questions;
+            const questionsGridId = babak === 1 ? 'questionsGrid' : `questionsGrid${babak}`;
+            const answersGridId = babak === 1 ? 'answersGrid' : `answersGrid${babak}`;
+            const questionsGrid = document.getElementById(questionsGridId);
+            const answersGrid = document.getElementById(answersGridId);
+           
+            // Show questions grid, hide answers grid
+            questionsGrid.classList.remove('hidden');
+            answersGrid.classList.add('hidden');
+            questionsGrid.innerHTML = '';
+           
+            questions.forEach((questionData, questionIndex) => {
+                const questionBox = document.createElement('div');
+                questionBox.className = 'bg-gradient-to-r from-orange-500 to-orange-400 text-white p-8 rounded-3xl flex justify-between items-center text-3xl font-bold cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-orange-500/30 opacity-80 min-h-24 border-3 border-white/20 font-game';
+                questionBox.innerHTML = `
+                    <div class="flex-1 text-4xl">PERTANYAAN ${questionIndex + 1}</div>
+                    <div class="bg-white/25 px-6 py-3 rounded-3xl text-3xl font-bold border-2 border-white/30">${questionData.answers.reduce((sum, answer) => sum + answer.points, 0)}</div>
+                `;
+                questionBox.onclick = () => showQuestion(questionData, babak, questionIndex);
+                questionsGrid.appendChild(questionBox);
+            });
+
+            // Update team scores and babak total for current babak
+            updateTeamScores();
+            updateBabakTotal(babak);
+
+            // Reset wrong indicators
+            wrongCount = 0;
+            updateWrongIndicators();
+        }
+
+        function showQuestion(questionData, babak, questionIndex) {
+            currentQuestion = questionIndex + 1;
+            
+            // Hide questions grid and show answers grid
+            const questionsGrid = document.getElementById(`questionsGrid${babak === 1 ? '' : babak}`);
+            const answersGrid = document.getElementById(`answersGrid${babak === 1 ? '' : babak}`);
+            
+            questionsGrid.classList.add('hidden');
+            answersGrid.classList.remove('hidden');
+            
+            // Clear and populate answers
+            answersGrid.innerHTML = '';
+            questionData.answers.forEach((answer, answerIndex) => {
+                const answerKey = `${babak}_${questionIndex}_${answerIndex}`;
+                const isRevealed = revealedAnswers[answerKey];
+                const isDisplayed = displayAnswers[answerKey];
+                
+                const answerBox = document.createElement('div');
+                
+                if (isRevealed) {
+                    // Show revealed answer (with points)
+                    answerBox.className = 'bg-gradient-to-r from-emerald-500 to-emerald-400 text-white p-8 rounded-3xl flex justify-between items-center text-3xl font-bold cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-emerald-500/30 opacity-100 min-h-24 border-3 border-yellow-400 font-game revealed';
+                    answerBox.innerHTML = `
+                        <div class="flex-1 text-4xl">${answerIndex + 1}. ${answer.text}</div>
+                        <div class="bg-white/25 px-6 py-3 rounded-3xl text-3xl font-bold border-2 border-white/30">${answer.points}</div>
+                    `;
+                } else if (isDisplayed) {
+                    // Show displayed answer (no points)
+                    answerBox.className = 'bg-gradient-to-r from-blue-500 to-blue-400 text-white p-8 rounded-3xl flex justify-between items-center text-3xl font-bold cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-blue-500/30 opacity-100 min-h-24 border-3 border-yellow-400 font-game displayed';
+                    answerBox.innerHTML = `
+                        <div class="flex-1 text-4xl">${answerIndex + 1}. ${answer.text}</div>
+                        <div class="bg-white/25 px-6 py-3 rounded-3xl text-3xl font-bold border-2 border-white/30">${answer.points}</div>
+                    `;
+                } else {
+                    // Show unrevealed answer
+                    answerBox.className = 'bg-gradient-to-r from-orange-500 to-orange-400 text-white p-8 rounded-3xl flex justify-center items-center text-3xl font-bold cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-orange-500/30 opacity-80 min-h-24 border-3 border-white/20 font-game';
+                    answerBox.innerHTML = `
+                        <div class="text-4xl">${answerIndex + 1}</div>
+                    `;
+                }
+                
+                answerBox.onclick = () => revealAnswer(answerBox, answer, babak, questionIndex, answerIndex);
+                answersGrid.appendChild(answerBox);
+            });
+            
+            // Store current question data for answer selection and modal
+            window.currentQuestionData = questionData;
+            window.currentBabak = babak;
+            window.currentQuestionIndex = questionIndex;
+            currentQuestionData = {
+                babak: babak,
+                questionIndex: questionIndex,
+                question: questionData.question
+            };
+        }
+
+        function revealAnswer(box, answer, babak, questionIndex, answerIndex) {
+            if (!box.classList.contains('revealed')) {
+                box.classList.add('revealed');
+                
+                // Store revealed answer
+                const answerKey = `${babak}_${questionIndex}_${answerIndex}`;
+                revealedAnswers[answerKey] = true;
+                
+                // Update the answer text to show both answer and points
+                box.innerHTML = `
+                    <div class="flex-1 text-4xl">${answerIndex + 1}. ${answer.text}</div>
+                    <div class="bg-white/25 px-6 py-3 rounded-3xl text-3xl font-bold border-2 border-white/30">${answer.points}</div>
+                `;
+                // Update styling for revealed state
+                box.className = 'bg-gradient-to-r from-emerald-500 to-emerald-400 text-white p-8 rounded-3xl flex justify-between items-center text-3xl font-bold cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-emerald-500/30 opacity-100 min-h-24 border-3 border-yellow-400 font-game revealed';
+                babakTotals[babak - 1] += answer.points;
+                updateBabakTotal(babak);
+            }
+        }
+
+        function updateBabakTotal(babak) {
+            const babakTotalElements = ['babakTotal', 'babakTotal2', 'babakTotal3'];
+            const elementId = babakTotalElements[babak - 1];
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = babakTotals[babak - 1];
+            }
+        }
+
+        function addToTeam(teamNumber) {
+            const babakTotal = babakTotals[currentBabak - 1];
+            if (babakTotal > 0) {
+                teamScores[teamNumber - 1] += babakTotal;
+                babakTotals[currentBabak - 1] = 0;
+               
+                updateTeamScores();
+                updateBabakTotal(currentBabak);
+                updateModalScores(); // Update modal scores as well
+            }
+        }
+
+        function updateTeamScores() {
+            // Update scores for all babak
+            const teamHiuElements = ['teamHiuScore', 'teamHiuScore2', 'teamHiuScore3'];
+            const teamNuranElements = ['teamNuranScore', 'teamNuranScore2', 'teamNuranScore3'];
+            
+            teamHiuElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.textContent = teamScores[0];
+            });
+            
+            teamNuranElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.textContent = teamScores[1];
+            });
+        }
+
+
+        function updateWrongIndicators() {
+            const currentPage = document.querySelector('.page.active');
+            const wrongIndicators = currentPage.querySelectorAll('.wrong-x');
+           
+            wrongIndicators.forEach((indicator, index) => {
+                if (index < wrongCount) {
+                    indicator.classList.add('opacity-100', 'animate-wrong-pulse');
+                    indicator.classList.remove('opacity-30');
+                } else {
+                    indicator.classList.remove('opacity-100', 'animate-wrong-pulse');
+                    indicator.classList.add('opacity-30');
+                }
+            });
+        }
+
+        function nextBabak() {
+            if (currentBabak < 3) {
+                currentBabak++;
+                showPage(`gameBabak${currentBabak}`);
+                initializeBabak(currentBabak);
+            } else {
+                // Game finished, show completion validation modal
+                openGameCompletionModal();
+            }
+        }
+
+        function previousBabak() {
+            if (currentBabak > 1) {
+                currentBabak--;
+                showPage(`gameBabak${currentBabak}`);
+                wrongCount = 0;
+                updateWrongIndicators();
+            } else {
+                // At babak 1, show back to main menu validation modal
+                openBackToMainMenuModal();
+            }
+        }
+
+
+        function backToQuestions() {
+            // Hide answers grid and show questions grid
+            const questionsGrid = document.getElementById(`questionsGrid${currentBabak === 1 ? '' : currentBabak}`);
+            const answersGrid = document.getElementById(`answersGrid${currentBabak === 1 ? '' : currentBabak}`);
+            
+            questionsGrid.classList.remove('hidden');
+            answersGrid.classList.add('hidden');
+        }
+
+        function openScoreModal() {
+            const modal = document.getElementById('scoreModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateModalScores();
+        }
+
+        function closeScoreModal() {
+            const modal = document.getElementById('scoreModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openFinalScoreModal() {
+            const modal = document.getElementById('finalScoreModal');
+            modal.classList.remove('hidden');
+            updateFinalScores();
+        }
+
+
+        function updateFinalScores() {
+            document.getElementById('finalTeamHiu').textContent = teamScores[0];
+            document.getElementById('finalTeamNuran').textContent = teamScores[1];
+        }
+
+        function openWinnerModal() {
+            // Determine winner
+            const winnerIndex = teamScores[0] > teamScores[1] ? 0 : 1;
+            const winnerName = winnerIndex === 0 ? 'TIM HIU' : 'TIM NURAN';
+            const winnerScore = teamScores[winnerIndex];
+            
+            // Update winner modal content
+            document.getElementById('winnerTeamName').textContent = winnerName;
+            document.getElementById('winnerScore').textContent = winnerScore;
+            
+            // Show winner modal
+            const modal = document.getElementById('winnerModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWinnerModal() {
+            const modal = document.getElementById('winnerModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openLoserModal() {
+            // Determine loser
+            const loserIndex = teamScores[0] < teamScores[1] ? 0 : 1;
+            const loserName = loserIndex === 0 ? 'TIM HIU' : 'TIM NURAN';
+            const loserScore = teamScores[loserIndex];
+            
+            // Update loser modal content
+            document.getElementById('loserTeamName').textContent = loserName;
+            document.getElementById('loserScore').textContent = loserScore;
+            
+            // Show loser modal
+            const modal = document.getElementById('loserModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLoserModal() {
+            const modal = document.getElementById('loserModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openGameCompletionModal() {
+            const modal = document.getElementById('gameCompletionModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function cancelGameCompletion() {
+            const modal = document.getElementById('gameCompletionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            // Stay in current babak (babak 3)
+        }
+
+        function confirmGameCompletion() {
+            const modal = document.getElementById('gameCompletionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            
+            // Hide wrong buttons and show final score modal
+            hideWrongButtons();
+            openFinalScoreModal();
+        }
+
+        function openBackToMainMenuModal() {
+            const modal = document.getElementById('backToMainMenuModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function cancelBackToMainMenu() {
+            const modal = document.getElementById('backToMainMenuModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            // Stay in current babak (babak 1)
+        }
+
+        function confirmBackToMainMenu() {
+            const modal = document.getElementById('backToMainMenuModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            
+            // Reset all game state and go to main menu
+            resetGame();
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('backgroundMusic');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicButton = document.getElementById('musicButton');
+            
+            if (isMusicPlaying) {
+                // Pause music
+                music.pause();
+                musicIcon.textContent = '🔇';
+                musicButton.classList.remove('from-green-500', 'to-green-400');
+                musicButton.classList.add('from-purple-500', 'to-purple-400');
+                isMusicPlaying = false;
+            } else {
+                // Play music
+                music.play().catch(error => {
+                    console.log('Music play failed:', error);
+                });
+                musicIcon.textContent = '🔊';
+                musicButton.classList.remove('from-purple-500', 'to-purple-400');
+                musicButton.classList.add('from-green-500', 'to-green-400');
+                isMusicPlaying = true;
+            }
+        }
+
+        function muteMusic() {
+            const music = document.getElementById('backgroundMusic');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicButton = document.getElementById('musicButton');
+            
+            if (music && musicIcon && musicButton) {
+                music.pause();
+                musicIcon.textContent = '🔇';
+                musicButton.classList.remove('from-green-500', 'to-green-400');
+                musicButton.classList.add('from-purple-500', 'to-purple-400');
+                isMusicPlaying = false;
+            }
+        }
+
+        function showMusicButton() {
+            const musicButton = document.getElementById('musicButton');
+            if (musicButton) {
+                musicButton.style.display = 'block';
+            }
+        }
+
+        function hideMusicButton() {
+            const musicButton = document.getElementById('musicButton');
+            if (musicButton) {
+                musicButton.style.display = 'none';
+            }
+        }
+
+        function addWrong() {
+            // Open team selection modal
+            const modal = document.getElementById('wrongActionModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWrongActionModal() {
+            const modal = document.getElementById('wrongActionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectWrongTeam(teamNumber) {
+            // Deduct 10 points from selected team
+            teamScores[teamNumber - 1] = Math.max(0, teamScores[teamNumber - 1] - 10);
+            
+            // Update team scores display
+            updateTeamScores();
+            updateModalScores();
+            
+            // Close team selection modal
+            closeWrongActionModal();
+            
+            // Show wrong action display
+            showWrongActionDisplay(teamNumber);
+        }
+
+        function showWrongActionDisplay(teamNumber) {
+            const teamNames = ['TIM HIU', 'TIM NURAN'];
+            const teamName = teamNames[teamNumber - 1];
+            
+            // Update display content
+            document.getElementById('wrongActionTitle').textContent = `${teamName} SALAH!`;
+            document.getElementById('wrongActionMessage').textContent = `${teamName} kehilangan 10 poin!`;
+            
+            // Random emoji for variety
+            const emojis = ['😱', '😵', '💥', '⚡', '🔥', '💀', '👻', '🎭'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            document.getElementById('wrongActionEmoji').textContent = randomEmoji;
+            
+            // Show display modal
+            const modal = document.getElementById('wrongActionDisplayModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWrongActionDisplayModal() {
+            const modal = document.getElementById('wrongActionDisplayModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showWrongButtons() {
+            // Show wrong buttons in all game pages
+            const wrongButtons = document.querySelectorAll('button[onclick="addWrong()"]');
+            wrongButtons.forEach(button => {
+                button.style.display = 'block';
+            });
+        }
+
+        function hideWrongButtons() {
+            // Hide wrong buttons in all game pages
+            const wrongButtons = document.querySelectorAll('button[onclick="addWrong()"]');
+            wrongButtons.forEach(button => {
+                button.style.display = 'none';
+            });
+        }
+
+        function updateModalScores() {
+            document.getElementById('modalTeamHiu').textContent = teamScores[0];
+            document.getElementById('modalTeamNuran').textContent = teamScores[1];
+        }
+
+        function openQuestionModal() {
+            if (currentQuestionData) {
+            const modal = document.getElementById('questionModal');
+                const title = document.getElementById('questionModalTitle');
+                const text = document.getElementById('questionModalText');
+                
+                title.textContent = `Babak ${currentQuestionData.babak} - Pertanyaan ${currentQuestionData.questionIndex + 1}`;
+                text.textContent = currentQuestionData.question;
+                
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                alert('Pilih pertanyaan terlebih dahulu!');
+            }
+        }
+
+        function closeQuestionModal() {
+            const modal = document.getElementById('questionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function revealAllAnswers() {
+            if (!window.currentQuestionData || window.currentQuestionIndex < 0) {
+                alert('Pilih pertanyaan terlebih dahulu!');
+                return;
+            }
+
+            const babak = window.currentBabak;
+            const questionIndex = window.currentQuestionIndex;
+            const questionData = window.currentQuestionData;
+            
+            // Get answers grid
+            const answersGridId = babak === 1 ? 'answersGrid' : `answersGrid${babak}`;
+            const answersGrid = document.getElementById(answersGridId);
+            
+            if (!answersGrid) {
+                alert('Grid jawaban tidak ditemukan!');
+                return;
+            }
+
+            // Reveal all unrevealed answers in display mode
+            questionData.answers.forEach((answer, answerIndex) => {
+                const answerKey = `${babak}_${questionIndex}_${answerIndex}`;
+                
+                // Only reveal if not already revealed or displayed
+                if (!revealedAnswers[answerKey] && !displayAnswers[answerKey]) {
+                    displayAnswers[answerKey] = true;
+                }
+            });
+
+            // Refresh the answers display
+            showQuestion(questionData, babak, questionIndex);
+            
+            alert('Semua jawaban ditampilkan tanpa mempengaruhi poin!');
+        }
+
+
+
+        function playApplause() {
+            console.log('👏 Applause sound played!');
+            
+            // Create floating applause icons (more icons)
+            createFloatingIcons('👏', 12, 'applause');
+            
+            // Play applause sound (placeholder for user's sound)
+            playApplauseSound();
+        }
+
+        function playThumbsDown() {
+            console.log('👎 Thumbs down sound played!');
+            
+            // Create floating thumbs down icons (more icons)
+            createFloatingIcons('👎', 12, 'thumbs-down');
+            
+            // Play thumbs down sound (placeholder for user's sound)
+            playThumbsDownSound();
+        }
+
+        function createFloatingIcons(icon, count, type) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const floatingIcon = document.createElement('div');
+                    floatingIcon.className = `floating-icon ${type === 'thumbs-down' ? 'thumbs-down' : ''}`;
+                    floatingIcon.textContent = icon;
+                    
+                    // Random horizontal position with better distribution
+                    const randomX = Math.random() * (window.innerWidth - 120) + 60;
+                    floatingIcon.style.left = `${randomX}px`;
+                    
+                    // Add random rotation for more dynamic effect
+                    const randomRotation = (Math.random() - 0.5) * 30; // -15 to +15 degrees
+                    floatingIcon.style.transform = `rotate(${randomRotation}deg)`;
+                    
+                    // Add to body
+                    document.body.appendChild(floatingIcon);
+                    
+                    // Remove after animation completes (4 seconds)
+                    setTimeout(() => {
+                        if (floatingIcon.parentNode) {
+                            floatingIcon.parentNode.removeChild(floatingIcon);
+                        }
+                    }, 4000);
+                }, i * 80); // Much faster stagger for immediate effect
+            }
+        }
+
+        function playApplauseSound() {
+            // Placeholder for applause sound
+            // User will add their own sound file here
+            console.log('🔊 Playing applause sound...');
+            
+            // Create audio element (placeholder)
+            const audio = new Audio();
+            audio.src = 'clap.mp3'; // User will replace with actual file
+            audio.volume = 0.7;
+            
+            // Play with error handling
+            audio.play().catch(error => {
+                console.log('Audio play failed:', error);
+                // No alert fallback - just log the error
+            });
+            
+            // Stop after 5 seconds
+            setTimeout(() => {
+                audio.pause();
+                audio.currentTime = 0;
+            }, 5000);
+        }
+
+        function playThumbsDownSound() {
+            // Placeholder for thumbs down sound
+            // User will add their own sound file here
+            console.log('🔊 Playing thumbs down sound...');
+            
+            // Create audio element (placeholder)
+            const audio = new Audio();
+            audio.src = 'failed.mp3'; // User will replace with actual file
+            audio.volume = 0.7;
+            
+            // Play with error handling
+            audio.play().catch(error => {
+                console.log('Audio play failed:', error);
+                // No alert fallback - just log the error
+            });
+            
+            // Stop after 5 seconds
+            setTimeout(() => {
+                audio.pause();
+                audio.currentTime = 0;
+            }, 5000);
+        }
+
+
+        function resetGame() {
+            // Close all modals first
+            const finalScoreModal = document.getElementById('finalScoreModal');
+            const scoreModal = document.getElementById('scoreModal');
+            
+            if (finalScoreModal) {
+                finalScoreModal.classList.add('hidden');
+                finalScoreModal.classList.remove('flex');
+            }
+            
+            if (scoreModal) {
+                scoreModal.classList.add('hidden');
+                scoreModal.classList.remove('flex');
+            }
+            
+            // Reset all game data
+            currentBabak = 1;
+            currentQuestion = 1;
+            wrongCount = 0;
+            teamScores = [0, 0];
+            babakTotals = [0, 0, 0];
+            revealedAnswers = {}; // Reset revealed answers
+            displayAnswers = {}; // Reset display answers
+            currentQuestionData = null; // Reset current question data
+            
+            // Update displays
+            updateTeamScores();
+            updateBabakTotal(1);
+            
+            // Show music button when returning to main menu
+            showMusicButton();
+            
+            // Show main menu page
+            showPage('mainMenu');
+            
+            // Hide wrong buttons when game is reset
+            hideWrongButtons();
+            
+            // Force focus to main menu
+            setTimeout(() => {
+                const mainMenu = document.getElementById('mainMenu');
+                if (mainMenu) {
+                    mainMenu.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        function backToMenu() {
+            // Show music button when returning to main menu
+            showMusicButton();
+            showPage('mainMenu');
+            // Hide wrong buttons when returning to menu
+            hideWrongButtons();
+        }
+
+        // Initialize first babak when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBabak(1);
+            // Hide wrong buttons initially (only show when game starts)
+            hideWrongButtons();
+            // Show music button on main menu
+            showMusicButton();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a8457bc4ccb907',t:'MTc1NzEwMTk5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
